@@ -395,3 +395,19 @@ details.older-news > summary:hover {
     border-bottom-color: rgb(62, 183, 240);
   }
 }
+
+// Text-only event cards omit the image column. Keep secondary links
+// clickable above the full-card hit area of the primary title link.
+.event-card.event-card--text {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "desc";
+  grid-template-rows: auto 1fr;
+}
+
+.event-related-link {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin-left: 0.4em;
+  text-decoration: underline;
+}

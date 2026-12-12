@@ -14,7 +14,6 @@ I am a senior undergraduate student in Mechanical Design, Manufacturing and Auto
 
 ## News
 
-- **[2026]** **Outstanding Student Model (优秀学生标兵)**, Ocean University of China. [Award announcement (WeChat)](https://mp.weixin.qq.com/s/62q2Ksoj-4gwDY-gUJcHCw) · [Related coverage (WeChat)](https://mp.weixin.qq.com/s/eGDFR4wIyuUIdLo1Oxy_SQ)
 - **[Oct. 2026]** Our paper **From Hitter to Player** on competitive humanoid table tennis is out on [arXiv](https://arxiv.org/abs/2610.14067)!🏓
 - **[Sep. 2026]** Our paper **CHOREO** on continuous humanoid skill execution is out on [arXiv](https://arxiv.org/abs/2609.22274)!🤖
 - **[Aug. 2026]** I will join the **Institute of Automation, Chinese Academy of Sciences (CASIA)** as a master's student!🎓

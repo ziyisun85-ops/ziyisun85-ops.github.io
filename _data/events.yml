@@ -4,6 +4,15 @@
 # source / source_icon: optional, shown at the right of the date line
 # (source_icon is a Font Awesome class, e.g. "fa-brands fa-weixin").
 
+- date: "2026"
+  type: "Honor"
+  title: "Outstanding Student Model (优秀学生标兵)"
+  description: "Named a 2026 Outstanding Student Model at Ocean University of China."
+  link: "https://mp.weixin.qq.com/s/62q2Ksoj-4gwDY-gUJcHCw"
+  related_link: "https://mp.weixin.qq.com/s/eGDFR4wIyuUIdLo1Oxy_SQ"
+  source: "WeChat"
+  source_icon: "fa-brands fa-weixin"
+
 - date: "Nov. 2026"
   type: "Interview"
   title: "Rooted in Passion, Growing Beyond Limits"
