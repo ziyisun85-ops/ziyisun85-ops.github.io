@@ -34,6 +34,10 @@ main:
     image_alt: "OceanCoder framework overview from Figure 2"
   - title: "A Simulation Framework for Evaluating Deep-Sea Nodule Collection Using Digital Asset Decoupling and Robot-Centric Streaming"
     authors: "<i>Shimin Yu<sup>†</sup>, Can Xue<sup>†</sup>, Changhong He<sup>‡</sup>, Kesuan Gong, <span class='author-me'>Ziyi Sun</span>, Bingchen Liang<sup>*</sup></i><br><sup>†</sup>Equal contribution; <sup>‡</sup>Project leader; <sup>*</sup>Corresponding author"
+    conference_short: "arXiv"
     conference: "arXiv preprint, 2026."
     description: "Evaluates deep-sea nodule collection in MuJoCo by separating robot and environment assets and streaming nearby objects while retaining collection history."
     paper: "https://arxiv.org/pdf/2612.05073"
+    image: "./assets/img/deep-sea-nodule-fig1.png"
+    image_contain: true
+    image_alt: "Deep-sea nodule collection simulation framework (Figure 1)"
