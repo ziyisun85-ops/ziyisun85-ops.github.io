@@ -2,10 +2,12 @@
 
 <style>
 .publications .publication-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin: 14px 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 340px;
+  margin: 9px 0 20px;
+  border-bottom: 1px solid rgba(117, 132, 147, 0.34);
 }
 
 /* Keep the headings available to assistive technology without repeating labels. */
@@ -25,113 +27,49 @@
 }
 
 .publications .publication-filter {
-  --topic-accent: #245aaa;
-  --topic-start: #204779;
-  --topic-end: #275f9c;
-  --topic-rgb: 58, 113, 187;
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  box-sizing: border-box;
-  max-width: 100%;
+  min-width: 0;
   min-height: 44px;
-  padding: 6px 13px 6px 7px;
-  border: 1px solid rgba(var(--topic-rgb), 0.27);
-  border-radius: 12px;
-  background: rgba(var(--topic-rgb), 0.075);
+  padding: 0 3px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
   color: inherit;
-  box-shadow: 0 1px 3px rgba(25, 42, 65, 0.07);
+  opacity: 0.76;
   font: inherit;
-  font-size: 0.875em;
+  font-size: clamp(12px, 3.3vw, 14px);
   font-weight: 600;
-  line-height: 1.25;
-  text-align: left;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-}
-
-.publications .publication-filter--underwater {
-  --topic-accent: #176959;
-  --topic-start: #0f524b;
-  --topic-end: #146e60;
-  --topic-rgb: 29, 138, 116;
-}
-
-.publications .publication-filter--engineering-ai {
-  --topic-accent: #6846a4;
-  --topic-start: #513378;
-  --topic-end: #6d4b99;
-  --topic-rgb: 116, 82, 174;
-}
-
-.publications .publication-filter-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: rgba(var(--topic-rgb), 0.14);
-  color: var(--topic-accent);
-}
-
-.publications .publication-filter-icon svg {
-  width: 16px;
-  height: 16px;
 }
 
 .publications .publication-filter[aria-pressed="true"] {
-  color: #fff;
-  border-color: var(--topic-start);
-  background: linear-gradient(115deg, var(--topic-start), var(--topic-end));
-  box-shadow: 0 3px 9px rgba(var(--topic-rgb), 0.33);
-}
-
-.publications .publication-filter[aria-pressed="true"] .publication-filter-icon {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.19);
+  color: #23598f;
+  border-bottom-color: currentColor;
+  opacity: 1;
 }
 
 @media (hover: hover) {
   .publications .publication-filter:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(var(--topic-rgb), 0.25);
-  }
-
-  .publications .publication-filter[aria-pressed="false"]:hover {
-    background: rgba(var(--topic-rgb), 0.14);
+    opacity: 1;
   }
 }
 
 .publications .publication-filter:focus-visible {
-  outline: 2px solid #5b96ce;
-  outline-offset: 3px;
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+  opacity: 1;
 }
 
+{% if site.auto_dark_mode %}
 @media (prefers-color-scheme: dark) {
-  .publications .publication-filter:not([aria-pressed="true"]) .publication-filter-icon {
-    color: #91c5ff;
-  }
-
-  .publications .publication-filter--underwater:not([aria-pressed="true"]) .publication-filter-icon {
-    color: #7cd8c5;
-  }
-
-  .publications .publication-filter--engineering-ai:not([aria-pressed="true"]) .publication-filter-icon {
-    color: #d0b2ff;
+  .publications .publication-filter[aria-pressed="true"] {
+    color: #93c8ff;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .publications .publication-filter {
-    transition: none;
-  }
-
-  .publications .publication-filter:hover {
-    transform: none;
-  }
-}
+{% endif %}
 
 .publications .publication-category {
   margin: 18px 0 8px;
@@ -182,21 +120,7 @@
 {% for category in site.data.publications.categories %}
 {% assign matching_papers = site.data.publications.main | where: "category", category.id %}
 {% if matching_papers.size > 0 %}
-<button type="button" class="publication-filter publication-filter--{{ category.id }}" aria-pressed="false" aria-controls="publication-panel-{{ category.id }}">
-  <span class="publication-filter-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-      {% case category.id %}
-      {% when "humanoid" %}
-      <rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 4v3M3 12v3m18-3v3M9 12h.01M15 12h.01M10 16h4"/>
-      {% when "underwater" %}
-      <path d="M3 8c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 13c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 18c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/>
-      {% else %}
-      <rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M10 3v3m4-3v3m-4 12v3m4-3v3M3 10h3m-3 4h3m12-4h3m-3 4h3"/>
-      {% endcase %}
-    </svg>
-  </span>
-  <span>{{ category.name | escape }}</span>
-</button>
+<button type="button" class="publication-filter" aria-pressed="false" aria-controls="publication-panel-{{ category.id }}" title="{{ category.name | escape }}">{{ category.label | default: category.name | escape }}</button>
 {% endif %}
 {% endfor %}
 </div>
