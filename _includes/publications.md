@@ -1,6 +1,52 @@
 <h2 id="publications" style="margin: 2px 0px 0;">Publications</h2>
 
 <style>
+.publications .publication-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+
+/* Keep the headings available to assistive technology without repeating labels. */
+.publications .publication-filters:not([hidden]) ~ .publication-panel .publication-category {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.publications .publication-filters[hidden],
+.publications .publication-panel[hidden] {
+  display: none;
+}
+
+.publications .publication-filter {
+  padding: 6px 13px;
+  min-height: 36px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.88em;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.publications .publication-filter[aria-pressed="true"] {
+  color: #fff;
+  background: #285984;
+  border-color: #285984;
+}
+
+.publications .publication-filter:focus-visible {
+  outline: 2px solid #468bc0;
+  outline-offset: 3px;
+}
 .publications .publication-category {
   margin: 18px 0 8px;
 }
@@ -46,9 +92,18 @@
 </style>
 
 <div class="publications">
+<div class="publication-filters" role="group" aria-label="Filter publications by topic" hidden>
+{% for category in site.data.publications.categories %}
+{% assign matching_papers = site.data.publications.main | where: "category", category.id %}
+{% if matching_papers.size > 0 %}
+<button type="button" class="publication-filter" aria-pressed="false" aria-controls="publication-panel-{{ category.id }}">{{ category.name | escape }}</button>
+{% endif %}
+{% endfor %}
+</div>
 {% for category in site.data.publications.categories %}
 {% assign papers = site.data.publications.main | where: "category", category.id %}
 {% if papers.size > 0 %}
+<section class="publication-panel" id="publication-panel-{{ category.id }}" aria-labelledby="publications-{{ category.id }}">
 <h3 id="publications-{{ category.id }}" class="publication-category">{{ category.name | escape }}</h3>
 <ol class="bibliography" aria-labelledby="publications-{{ category.id }}">
 
@@ -127,8 +182,50 @@
 {% endfor %}
 
 </ol>
+</section>
 {% endif %}
 {% endfor %}
+<script>
+(() => {
+  const root = document.currentScript.parentElement;
+  const filters = root.querySelector('.publication-filters');
+  const buttons = [...filters.querySelectorAll('button')];
+  const entries = buttons.map(button => ({
+    button,
+    panel: document.getElementById(button.getAttribute('aria-controls'))
+  }));
+  if (entries.length < 2 || entries.some(({panel}) => !panel)) return;
+
+  function select(activeButton) {
+    entries.forEach(({button, panel}) => {
+      const selected = button === activeButton;
+      button.setAttribute('aria-pressed', String(selected));
+      panel.hidden = !selected;
+      panel.querySelectorAll('video[autoplay]').forEach(video => {
+        if (selected) {
+          const playback = video.play();
+          if (playback) playback.catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    });
+  }
+
+  function linkedButton() {
+    const target = document.getElementById(window.location.hash.slice(1));
+    return entries.find(({panel}) => target && panel.contains(target))?.button;
+  }
+
+  buttons.forEach(button => button.addEventListener('click', () => select(button)));
+  window.addEventListener('hashchange', () => {
+    const linked = linkedButton();
+    if (linked) select(linked);
+  });
+  select(linkedButton() || buttons[0]);
+  filters.hidden = false;
+})();
+</script>
 </div>
 
 <h3 style="margin: 18px 0 8px;">Patents and Software</h3>
