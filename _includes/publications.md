@@ -1,6 +1,14 @@
-<h2 id="publications" style="margin: 2px 0px -15px;">Publications</h2>
+<h2 id="publications" style="margin: 2px 0px 0;">Publications</h2>
 
 <style>
+.publications .publication-category {
+  margin: 18px 0 8px;
+}
+
+.publications ol.bibliography {
+  margin-top: 0;
+}
+
 @media screen and (max-width: 600px) {
   .publications ol.bibliography li .pub-row--contained-teaser {
     display: flex;
@@ -38,9 +46,13 @@
 </style>
 
 <div class="publications">
-<ol class="bibliography">
+{% for category in site.data.publications.categories %}
+{% assign papers = site.data.publications.main | where: "category", category.id %}
+{% if papers.size > 0 %}
+<h3 id="publications-{{ category.id }}" class="publication-category">{{ category.name | escape }}</h3>
+<ol class="bibliography" aria-labelledby="publications-{{ category.id }}">
 
-{% for link in site.data.publications.main %}
+{% for link in papers %}
 
 <li>
 <div class="pub-row{% if link.image_contain %} pub-row--contained-teaser{% endif %}">
@@ -115,6 +127,8 @@
 {% endfor %}
 
 </ol>
+{% endif %}
+{% endfor %}
 </div>
 
 <h3 style="margin: 18px 0 8px;">Patents and Software</h3>

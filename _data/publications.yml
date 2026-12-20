@@ -1,5 +1,14 @@
+categories:
+  - id: humanoid
+    name: "Humanoid Robotics"
+  - id: underwater
+    name: "Underwater Robotics & Simulation"
+  - id: engineering-ai
+    name: "AI for Ocean Engineering"
+
 main:
   - title: "From Hitter to Player: Separating Motor Execution and Strategy in Competitive Humanoid Table Tennis"
+    category: humanoid
     authors: "<i>Fanrong Dong<sup>†</sup>, <span class='author-me'>Ziyi Sun<sup>†</sup></span>, Ziqi Han, Junhan Sun, Lei Ye, Zetong Jing, Hao Zhao<sup>*</sup>, Shaoxun Liu<sup>*</sup>, Rongrong Wang</i><br><sup>†</sup>Equal contribution; <sup>*</sup>Corresponding authors"
     conference_short: "Under Review"
     conference: "Under review at IEEE International Conference on Robotics and Automation <strong>(ICRA)</strong>, 2027."
@@ -9,6 +18,7 @@ main:
     video: "./assets/video/hitter-to-player.mp4"
     video_crop_top: true
   - title: "CHOREO: From Single Skill to Continuous Humanoid Execution"
+    category: humanoid
     authors: "<i><span class='author-me'>Ziyi Sun<sup>†</sup></span>, Jingwen Chen<sup>†</sup>, Yuxi Wang<sup>*</sup>, Xiuze Xia<sup>*</sup>, Long Cheng, Zhaoxiang Zhang, Junyu Dong</i><br><sup>†</sup>Equal contribution; <sup>*</sup>Corresponding authors"
     conference_short: "Under Review"
     conference: "Under review, 2026."
@@ -17,6 +27,7 @@ main:
     image: "./assets/img/choreo.jpg"
     video: "./assets/video/choreo.mp4"
   - title: "A Two-Stage Learning Framework for Autonomous Obstacle Avoidance of an Eel-Like Robot"
+    category: underwater
     authors: "<i><span class='author-me'>Ziyi Sun</span>, Luwen Li, Changhong He, Shuo Jiang, Zhuoyan Wang, Haoyuan Cheng<sup>*</sup></i><br><sup>*</sup>Corresponding author"
     conference_short: "IEEE RCAR 2026"
     conference: "IEEE International Conference on Real-time Computing and Robotics <strong>(IEEE RCAR)</strong>, 2026."
@@ -24,6 +35,7 @@ main:
     paper: "https://ieeexplore.ieee.org/abstract/document/11765137"
     image: "./assets/img/eel-robot.jpg"
   - title: "OceanCoder: A Verification-Guided Large Language Model for Automated Simulation Modelling in Ocean Engineering"
+    category: engineering-ai
     authors: "<i>Can Xue, Changhong He, <span class='author-me'>Ziyi Sun</span>, Anliang Ge, Shimin Yu, Bingchen Liang</i>"
     conference_short: "Under Review"
     conference: "Under review, 2026."
@@ -33,6 +45,7 @@ main:
     image_contain: true
     image_alt: "OceanCoder framework overview from Figure 2"
   - title: "A Simulation Framework for Evaluating Deep-Sea Nodule Collection Using Digital Asset Decoupling and Robot-Centric Streaming"
+    category: underwater
     authors: "<i>Shimin Yu<sup>†</sup>, Can Xue<sup>†</sup>, Changhong He<sup>‡</sup>, Kesuan Gong, <span class='author-me'>Ziyi Sun</span>, Bingchen Liang<sup>*</sup></i><br><sup>†</sup>Equal contribution; <sup>‡</sup>Project leader; <sup>*</sup>Corresponding author"
     conference_short: "arXiv"
     conference: "arXiv preprint, 2026."
